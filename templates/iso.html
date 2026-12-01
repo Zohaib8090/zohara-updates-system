@@ -2,7 +2,7 @@
 {% block title %}ISO · Zohara releases{% endblock %}
 {% block content %}
 <h1>Zohara OS ISO</h1>
-<p class="lead">Promoting copies a finished ISO build to the public download bucket and checks the copy byte for byte.</p>
+<p class="lead">Promoting copies a finished ISO build to the public download bucket and checks the copy byte for byte, then mirrors it to SourceForge (skipped until the SourceForge key is set up).</p>
 
 {% if let Some(n) = notice %}
 <div class="banner ok">{{ n }} <a href="{{ actions_url }}">Open the Actions page</a></div>
@@ -47,7 +47,7 @@
       <input type="hidden" name="run_id" value="{{ b.id }}">
       <div class="actions">
         <button type="submit" {% if !publish_enabled %}disabled{% endif %}
-          onclick="return confirm('Promote this ISO to the public download bucket?\n\nIf an ISO with the same date in its name is already there, it is replaced.')">Promote ISO</button>
+          onclick="return confirm('Promote this ISO to the public download bucket and SourceForge?\n\nIf an ISO with the same date in its name is already there, it is replaced.')">Promote ISO</button>
       </div>
     </form>
   </div>

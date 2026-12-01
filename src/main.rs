@@ -642,7 +642,7 @@ async fn iso_view(
         live_iso: fetch_live_iso(&s).await,
         publish_enabled: s.cfg.publish_enabled,
         notice: match q.notice.as_deref() {
-            Some("started") => Some("Promote started. Copying a 4 GB file takes 10 to 20 minutes; follow it on the Actions page."),
+            Some("started") => Some("Promote started: Oracle first (10 to 20 minutes), then SourceForge; follow it on the Actions page."),
             _ => None,
         },
         err: None,
