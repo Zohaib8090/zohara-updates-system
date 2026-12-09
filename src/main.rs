@@ -920,7 +920,7 @@ async fn health() -> &'static str {
 // ── Keep-awake ──────────────────────────────────────────────────────────
 
 /// Render's free web services go to sleep after 15 minutes without incoming requests. Calling our own public
-/// address (not localhost: the request has to come in through Render's front door to count) every 10 minutes
+/// address (not localhost: the request has to come in through Render's front door to count) every 5 minutes
 /// keeps this one awake while it is running. It cannot wake a service that is already asleep or suspended, and it
 /// uses free instance hours (about 730 a month for one always-on service, the free allowance is 750).
 /// Switch off with ZOHARA_HUB_SELF_PING=0.
@@ -946,7 +946,7 @@ fn spawn_self_ping(base_url: String) {
                 Ok(r) => log::warn!("self-ping got HTTP {}", r.status()),
                 Err(e) => log::warn!("self-ping failed: {e}"),
             }
-            tokio::time::sleep(Duration::from_secs(10 * 60)).await;
+            tokio::time::sleep(Duration::from_secs(5 * 60)).await;
         }
     });
 }
