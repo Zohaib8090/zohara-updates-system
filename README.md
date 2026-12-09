@@ -42,7 +42,7 @@ a local https proxy).
 ## Keeping it awake on Render's free plan
 
 Free web services sleep after 15 minutes without requests. The app calls its own public `/health` (from
-`ZOHARA_HUB_BASE_URL`) every 10 minutes so Render sees traffic. Limits: it cannot wake a service that is already
+`ZOHARA_HUB_BASE_URL`) every 5 minutes so Render sees traffic. Limits: it cannot wake a service that is already
 asleep or suspended, and one always-on service uses about 730 of the 750 free instance hours a month, so it
 leaves almost no room for a second always-on free service in the same workspace. If it still goes down, check
 the service's Logs on Render: a crash at startup (missing environment variable) looks the same as sleeping.
