@@ -64,9 +64,8 @@ local build on 2026-10-01; see docs/PLAN.md, phase 1.
 3. Environment: **Docker**. (The Dockerfile builds an `archlinux:latest`
    image with `pacman` preinstalled.)
 4. Plan: **Free**.
-5. Set the env vars `ZOHARA_HUB_APP_ID`, `ZOHARA_HUB_APP_PRIVATE_KEY`
-   (paste the whole PEM), and `ZOHARA_HUB_INSTALLATION_ID` from your
-   Zohara GitHub App's installation.
+5. Set the env vars from the sign-in table above. For
+   `ZOHARA_HUB_APP_PRIVATE_KEY`, paste the whole PEM.
 6. Deploy. The dashboard lives at `https://<service-name>.onrender.com`.
 
 ## GitHub App setup (one-time)
@@ -76,7 +75,8 @@ local build on 2026-10-01; see docs/PLAN.md, phase 1.
    - Homepage: `https://zohara-updates-system.onrender.com`
    - Webhook: **disabled** (we don't receive webhooks)
    - Repository permissions:
-     - **Contents**: Read & write (to commit `apps.json`)
+     - **Contents**: Read & write (to start the publish workflow in `zohara-packages`)
+     - **Actions**: Read-only (to read runs and artifacts)
      - **Metadata**: Read-only
    - Click "Create"
 2. Generate a private key. Save the .pem file.
@@ -84,11 +84,19 @@ local build on 2026-10-01; see docs/PLAN.md, phase 1.
    watched source repos so it can read their workflow artifacts).
 4. Note the **App ID** (Settings → General) and the **Installation ID**
    (URL of the install page, the trailing number).
-5. Set those as the three env vars above.
+5. Set those, and the other variables from the sign-in table above, on Render.
 
 ## Layout
 
-- `src/main.rs` — Axum server, GitHub App auth, the GET + publish logic.
-- `templates/index.hbs`, `templates/repo.hbs` — Handlebars HTML.
-- `Dockerfile` — multi-stage build, runtime uses `archlinux:latest` so
-  `repo-add` is available.
+- `src/main.rs`: Axum server, GitHub App access, the pages and the publish logic.
+- `src/auth.rs`: sign-in and the session cookie.
+- `templates/*.html`: the pages (Askama templates).
+- `download-counter/`: a small Nginx setup that counts presses of the website's Download button.
+- `docs/PLAN.md`: the plan and its phases.
+- `Dockerfile`: multi-stage build; the runtime image is `archlinux:latest`.
+
+## License
+
+Copyright (c) 2026 Zohaib Baig. Released under the [MIT No-AI License](LICENSE): the MIT terms plus one restriction.
+You may use, copy, change and share this project, but you may not train AI models on it or feed its code to AI tools.
+Because of that restriction it is not the standard MIT License and not open source by the usual definition.
